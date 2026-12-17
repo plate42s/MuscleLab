@@ -103,7 +103,7 @@ export function ExercisePicker({ open, userId, onClose, onSelect }: ExercisePick
     <div className="fixed inset-0 z-40 flex items-end justify-center bg-black/40 p-0 md:items-center md:p-4">
       <div className="flex max-h-[90vh] w-full max-w-lg flex-col rounded-t-3xl bg-[var(--ml-surface)] p-4 shadow-xl md:rounded-3xl">
         <div className="mb-3 flex items-center justify-between">
-          <h2 className="font-display text-xl font-bold ml-title">Añadir ejercicio</h2>
+          <h2 className="font-display text-xl ml-title">Añadir ejercicio</h2>
           <button className="btn-secondary !px-3 !py-2" type="button" onClick={onClose}>
             Cerrar
           </button>
@@ -124,7 +124,7 @@ export function ExercisePicker({ open, userId, onClose, onSelect }: ExercisePick
                 className="rounded-xl px-3 py-2 text-sm font-semibold"
                 style={
                   selected
-                    ? { background: 'var(--ml-primary)', color: '#111315' }
+                    ? { background: 'var(--ml-primary)', color: 'var(--ml-text)' }
                     : {
                         background: 'var(--ml-elevated)',
                         color: 'var(--ml-text-muted)',
@@ -159,7 +159,7 @@ export function ExercisePicker({ open, userId, onClose, onSelect }: ExercisePick
                   selected
                     ? {
                         background: 'var(--ml-primary)',
-                        color: '#111315',
+                        color: 'var(--ml-text)',
                         boxShadow: '0 0 0 1px var(--ml-primary)',
                       }
                     : {
@@ -262,7 +262,7 @@ function ExerciseRow({
             {exercise.modality} · {exercise.muscle_group} · {exercise.load_type}
           </span>
         </span>
-        <span style={{ color: 'var(--ml-primary)' }} className="ml-2 shrink-0 font-bold">
+        <span style={{ color: 'var(--ml-text)' }} className="ml-2 shrink-0 font-semibold">
           +
         </span>
       </button>
@@ -270,7 +270,7 @@ function ExerciseRow({
         type="button"
         aria-label={isFavorite ? 'Quitar de favoritos' : 'Añadir a favoritos'}
         className="shrink-0 rounded-lg px-2 py-2 text-lg leading-none"
-        style={{ color: isFavorite ? 'var(--ml-primary)' : 'var(--ml-text-muted)' }}
+        style={{ color: isFavorite ? 'var(--ml-text)' : 'var(--ml-text-muted)' }}
         onClick={onToggleFavorite}
       >
         {isFavorite ? '★' : '☆'}

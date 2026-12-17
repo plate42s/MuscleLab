@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { readRestPref, writeRestPref } from '../components/RestTimer'
 import { TrainHome } from '../components/train/TrainHome'
 import { TrainSession } from '../components/train/TrainSession'
 import { useAuth } from '../context/AuthContext'
+import { useShellUi } from '../context/ShellUiContext'
 import {
   deleteRoutine,
   listRoutineSchedule,
@@ -40,9 +41,16 @@ function readShowClock() {
   }
 }
 
+type TrainLocationState = {
+  routineId?: string
+  startEmpty?: boolean
+}
+
 export function Train() {
   const { user } = useAuth()
+  const { setSessionActive } = useShellUi()
   const navigate = useNavigate()
+  const location = useLocation()
   const [active, setActive] = useState(false)
   const [startedAt, setStartedAt] = useState<number | null>(null)
   const [now, setNow] = useState(() => Date.now())
@@ -88,6 +96,50 @@ export function Train() {
   useEffect(() => {
     void refreshRoutines()
   }, [refreshRoutines])
+
+  useEffect(() => {
+    setSessionActive(active)
+    return () => setSessionActive(false)
+  }, [active, setSessionActive])
+
+  useEffect(() => {
+    const state = (location.state as TrainLocationState | null) ?? null
+    if (!state || active) return
+
+    if (state.startEmpty) {
+      startSession()
+      navigate('/entrenar', { replace: true, state: {} })
+      return
+    }
+
+    const routineId = state.routineId
+    if (!routineId) return
+
+    let cancelled = false
+    void (async () => {
+      try {
+        const routine = await loadRoutineWithItems(routineId)
+        if (cancelled) return
+        if (!routine) {
+          setError('No se encontró la rutina')
+          navigate('/entrenar', { replace: true, state: {} })
+          return
+        }
+        startSession(routineToDrafts(routine))
+        navigate('/entrenar', { replace: true, state: {} })
+      } catch (err) {
+        if (cancelled) return
+        setError(err instanceof Error ? err.message : 'No se pudo cargar la rutina')
+        navigate('/entrenar', { replace: true, state: {} })
+      }
+    })()
+
+    return () => {
+      cancelled = true
+    }
+    // Solo reacciona a state de navegación; startSession es estable en este alcance
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.state, active, navigate])
 
   const todayRoutine = useMemo(() => {
     const day = todayWeekday()

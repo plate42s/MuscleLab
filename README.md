@@ -23,6 +23,7 @@ Aplicación web (móvil primero + desktop) para medir progreso en **calistenia y
 11. [Deploy Netlify](#deploy-netlify)  
 12. [Admin · CRUD usuarios](#admin--crud-usuarios)  
 13. [Roadmap](#roadmap)  
+14. [Docs](#docs)  
 
 ---
 
@@ -287,6 +288,14 @@ Pasos:
 | Deploy Netlify | Hecho |
 | F4 Coach IA | Pendiente (bajo demanda) |
 | Pulido UX móvil/desktop | Pendiente |
+| Refactor Entrenar + CORS admin | Documentado (auditoría) |
+
+---
+
+## Docs
+
+- [Visión y estado del producto](docs/README-PRODUCTO.md) — documento general (no técnico) para priorizar objetivos.
+- [Auditoría previa · Entrenar + Admin CORS](docs/README-AUDITORIA-ENTRENAR.md) — arquitectura actual, estados, `finishSession`, riesgos, propuesta de archivos y orden de implementación. **No modificar código sin autorización.**
 
 ---
 

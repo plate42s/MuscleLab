@@ -35,17 +35,17 @@ export function TrainHome({
 }: TrainHomeProps) {
   return (
     <div className="mx-auto max-w-xl space-y-3 md:space-y-4">
-      <h2 className="hidden font-display text-2xl font-bold ml-title md:block">Entrenar</h2>
+      <h2 className="hidden font-display text-2xl ml-title md:block">Entrenar</h2>
 
       {todayRoutine ? (
         <div className="card space-y-3">
           <p
             className="text-[11px] font-semibold uppercase tracking-[0.14em]"
-            style={{ color: 'var(--ml-primary)' }}
+            style={{ color: 'var(--ml-text)' }}
           >
             Hoy · {WEEKDAY_LABELS[todayWeekday()]}
           </p>
-          <h2 className="text-xl font-bold ml-title">Rutina del día: {todayRoutine.name}</h2>
+          <h2 className="text-xl font-semibold ml-title">Rutina del día: {todayRoutine.name}</h2>
           <p className="text-sm ml-muted">
             {todayRoutine.notes?.trim() || 'Precargada con ejercicios y series de tu plantilla.'}
           </p>
@@ -66,7 +66,7 @@ export function TrainHome({
         </div>
       ) : (
         <div className="card space-y-3">
-          <h2 className="text-xl font-bold ml-title md:hidden">Empezar sesión</h2>
+          <h2 className="text-xl font-semibold ml-title md:hidden">Empezar sesión</h2>
           <p className="text-sm ml-muted">
             No hay rutina asignada a hoy. Elige en el calendario o empieza vacío.
           </p>
@@ -121,7 +121,7 @@ export function TrainHome({
               type="button"
               className="shrink-0 rounded-lg px-2 py-2 text-lg"
               style={{
-                color: routine.is_favorite ? 'var(--ml-primary)' : 'var(--ml-text-muted)',
+                color: routine.is_favorite ? 'var(--ml-text)' : 'var(--ml-text-muted)',
               }}
               aria-label="Marcar rutina favorita"
               onClick={() => void onToggleFavorite(routine)}

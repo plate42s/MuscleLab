@@ -178,7 +178,7 @@ export function Progress() {
   return (
     <div className="mx-auto w-full max-w-5xl space-y-4">
       <div className="hidden md:block">
-        <h1 className="font-display text-2xl font-bold ml-title">Progreso</h1>
+        <h1 className="font-display text-2xl ml-title">Progreso</h1>
         <p className="text-sm ml-muted">Resumen, evolución, PRs y medidas</p>
       </div>
 
@@ -195,7 +195,7 @@ export function Progress() {
                 <p className="text-[11px] font-semibold uppercase tracking-[0.14em] ml-muted">
                   Racha
                 </p>
-                <p className="mt-1 font-display text-3xl font-bold tabular-nums ml-title">
+                <p className="mt-1 font-display text-3xl tabular-nums ml-title">
                   {streak}
                 </p>
                 <p className="mt-1 text-xs ml-muted">días seguidos</p>
@@ -204,7 +204,7 @@ export function Progress() {
                 <p className="text-[11px] font-semibold uppercase tracking-[0.14em] ml-muted">
                   Semana
                 </p>
-                <p className="mt-1 font-display text-3xl font-bold tabular-nums ml-title">
+                <p className="mt-1 font-display text-3xl tabular-nums ml-title">
                   {sessionsThisWeek}
                 </p>
                 <p className="mt-1 text-xs ml-muted">sesiones</p>
@@ -213,7 +213,7 @@ export function Progress() {
                 <p className="text-[11px] font-semibold uppercase tracking-[0.14em] ml-muted">
                   Series
                 </p>
-                <p className="mt-1 font-display text-3xl font-bold tabular-nums ml-title">
+                <p className="mt-1 font-display text-3xl tabular-nums ml-title">
                   {setsThisWeek}
                 </p>
                 <p className="mt-1 text-xs ml-muted">esta semana</p>
@@ -222,14 +222,14 @@ export function Progress() {
                 <p className="text-[11px] font-semibold uppercase tracking-[0.14em] ml-muted">
                   Grasa
                 </p>
-                <p className="mt-1 font-display text-3xl font-bold tabular-nums ml-title">
+                <p className="mt-1 font-display text-3xl tabular-nums ml-title">
                   {profile?.body_fat_pct != null ? `${profile.body_fat_pct}%` : '—'}
                 </p>
                 <p className="mt-1 text-xs ml-muted">
                   {profile?.body_fat_pct != null ? (
                     'perfil'
                   ) : (
-                    <Link to="/perfil" style={{ color: 'var(--ml-primary)' }} className="underline">
+                    <Link to="/perfil" style={{ color: 'var(--ml-text)' }} className="underline">
                       definir
                     </Link>
                   )}
@@ -239,7 +239,7 @@ export function Progress() {
 
             {/* Gráfica: móvil solo volumen compacto; desktop selector */}
             <div className="ml-stat-card space-y-3 md:hidden">
-              <h2 className="text-base font-bold ml-title">Volumen semanal</h2>
+              <h2 className="text-base font-semibold ml-title">Volumen semanal</h2>
               <SimpleBars
                 items={weekly.map((w) => ({ label: w.label, value: w.sets }))}
                 unit="series"
@@ -269,7 +269,7 @@ export function Progress() {
                           selected
                             ? {
                                 background: 'var(--ml-primary)',
-                                color: '#111315',
+                                color: 'var(--ml-text)',
                               }
                             : {
                                 background: 'var(--ml-elevated)',
@@ -310,12 +310,12 @@ export function Progress() {
                         key={pr.exerciseId}
                         className="flex items-center justify-between gap-2 rounded-xl bg-[var(--ml-elevated)] px-3 py-2"
                       >
-                        <span className="truncate text-sm font-medium ml-title">
+                        <span className="truncate text-sm font-semibold ml-title">
                           {pr.exerciseName}
                         </span>
                         <span
-                          className="shrink-0 text-sm font-bold"
-                          style={{ color: 'var(--ml-primary)' }}
+                          className="shrink-0 text-sm font-semibold"
+                          style={{ color: 'var(--ml-text)' }}
                         >
                           {pr.value} {pr.unit}
                         </span>
@@ -334,10 +334,10 @@ export function Progress() {
                       <tbody>
                         {prs.map((pr) => (
                           <tr key={pr.exerciseId}>
-                            <td className="font-medium">{pr.exerciseName}</td>
+                            <td className="font-semibold">{pr.exerciseName}</td>
                             <td
                               className="font-semibold"
-                              style={{ color: 'var(--ml-primary)' }}
+                              style={{ color: 'var(--ml-text)' }}
                             >
                               {pr.value} {pr.unit}
                             </td>
@@ -382,7 +382,7 @@ export function Progress() {
                             : ''}
                         </p>
                       </div>
-                      <p className="text-xs font-medium ml-muted">
+                      <p className="text-xs font-semibold ml-muted">
                         {workout.exercise_count} ej. · {workout.set_count} series
                       </p>
                     </div>

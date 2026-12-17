@@ -42,12 +42,12 @@ export function SetRow({
           Serie {set.set_index}
         </p>
         <span
-          className="rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide"
+          className="rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide"
           style={
             set.completed
-              ? { background: 'rgba(53,184,121,0.18)', color: 'var(--ml-success)' }
+              ? { background: 'rgba(30,122,76,0.14)', color: 'var(--ml-success)' }
               : isActive
-                ? { background: 'rgba(240,120,53,0.18)', color: 'var(--ml-primary)' }
+                ? { background: 'var(--ml-highlight)', color: 'var(--ml-text)' }
                 : { background: 'var(--ml-elevated)', color: 'var(--ml-text-muted)' }
           }
         >
@@ -58,7 +58,7 @@ export function SetRow({
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
         {(loadType === 'reps' || loadType === 'reps_weight') && (
           <label className="text-xs">
-            <span className="mb-1 block font-medium ml-muted">Reps</span>
+            <span className="mb-1 block font-semibold ml-muted">Reps</span>
             <input
               className="input-field min-h-11 text-base"
               inputMode="numeric"
@@ -70,7 +70,7 @@ export function SetRow({
         )}
         {loadType === 'reps_weight' && (
           <label className="text-xs">
-            <span className="mb-1 block font-medium ml-muted">Kg</span>
+            <span className="mb-1 block font-semibold ml-muted">Kg</span>
             <input
               className="input-field min-h-11 text-base"
               inputMode="decimal"
@@ -82,7 +82,7 @@ export function SetRow({
         )}
         {loadType === 'time' && (
           <label className="text-xs">
-            <span className="mb-1 block font-medium ml-muted">Segundos</span>
+            <span className="mb-1 block font-semibold ml-muted">Segundos</span>
             <input
               className="input-field min-h-11 text-base"
               inputMode="numeric"
@@ -93,7 +93,7 @@ export function SetRow({
           </label>
         )}
         <label className="text-xs">
-          <span className="mb-1 block font-medium ml-muted">RPE</span>
+          <span className="mb-1 block font-semibold ml-muted">RPE</span>
           <input
             className="input-field min-h-11 text-base"
             inputMode="decimal"

@@ -104,10 +104,10 @@ export function WorkoutDetail() {
     <div className="mx-auto max-w-2xl space-y-4">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <Link to="/progreso" className="text-sm font-medium text-primary">
+          <Link to="/progreso" className="text-sm font-semibold text-content">
             ← Historial
           </Link>
-          <h1 className="mt-2 font-display text-2xl font-bold ml-title">{workout.title ?? 'Sesión'}</h1>
+          <h1 className="mt-2 font-display text-2xl ml-title">{workout.title ?? 'Sesión'}</h1>
           <p className="text-sm ml-muted">
             {new Date(workout.performed_at).toLocaleString('es-MX')}
           </p>
@@ -138,7 +138,7 @@ export function WorkoutDetail() {
                 <tbody>
                   {group.sets.map((set) => (
                     <tr key={set.id}>
-                      <td className="font-semibold text-primary">{set.set_index}</td>
+                      <td className="font-semibold text-content">{set.set_index}</td>
                       <td>{set.reps ?? '—'}</td>
                       <td>{set.weight_kg != null ? `${set.weight_kg} kg` : '—'}</td>
                       <td>{set.duration_sec != null ? `${set.duration_sec}s` : '—'}</td>

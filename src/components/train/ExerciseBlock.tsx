@@ -31,7 +31,7 @@ export function ExerciseBlock({
     <div className="card space-y-3">
       <div className="flex items-start justify-between gap-2">
         <div>
-          <h3 className="text-base font-bold ml-title">{item.exercise.name}</h3>
+          <h3 className="text-base font-semibold ml-title">{item.exercise.name}</h3>
           <p className="text-xs ml-muted">
             {item.exercise.modality} · {item.exercise.load_type}
           </p>

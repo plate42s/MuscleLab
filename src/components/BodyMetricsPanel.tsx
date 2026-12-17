@@ -103,12 +103,12 @@ export function BodyMetricsPanel({
       )}
 
       <div>
-        <p className="mb-2 text-sm font-medium ml-title">Peso reciente</p>
+        <p className="mb-2 text-sm font-semibold ml-title">Peso reciente</p>
         <SimpleBars items={chart} unit="kg" emptyText="Registra tu primer peso" />
       </div>
 
       <form className="space-y-3 border-t border-[var(--ml-border)] pt-3" onSubmit={onSubmit}>
-        <p className="text-sm font-medium ml-title">Nueva medición</p>
+        <p className="text-sm font-semibold ml-title">Nueva medición</p>
         <div className="grid grid-cols-2 gap-2">
           <label className="text-xs">
             <span className="mb-1 block ml-muted">Peso kg</span>

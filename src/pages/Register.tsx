@@ -34,12 +34,12 @@ export function Register() {
     <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-4">
       <div className="card space-y-5">
         <div>
-          <h1 className="font-display text-3xl font-bold ml-title">Crear cuenta</h1>
+          <h1 className="font-display text-3xl ml-title">Crear cuenta</h1>
           <p className="mt-1 text-sm ml-muted">Grupo de prueba · español</p>
         </div>
         <form className="space-y-3" onSubmit={onSubmit}>
           <label className="block text-sm">
-            <span className="mb-1 block font-medium">Nombre</span>
+            <span className="mb-1 block font-semibold">Nombre</span>
             <input
               className="input-field"
               required
@@ -48,7 +48,7 @@ export function Register() {
             />
           </label>
           <label className="block text-sm">
-            <span className="mb-1 block font-medium">Email</span>
+            <span className="mb-1 block font-semibold">Email</span>
             <input
               className="input-field"
               type="email"
@@ -59,7 +59,7 @@ export function Register() {
             />
           </label>
           <label className="block text-sm">
-            <span className="mb-1 block font-medium">Contraseña</span>
+            <span className="mb-1 block font-semibold">Contraseña</span>
             <input
               className="input-field"
               type="password"
@@ -71,14 +71,14 @@ export function Register() {
             />
           </label>
           {error && <p className="text-sm text-danger">{error}</p>}
-          {info && <p className="text-sm text-primary">{info}</p>}
+          {info && <p className="text-sm text-content">{info}</p>}
           <button className="btn-primary w-full" type="submit" disabled={submitting}>
             {submitting ? 'Creando…' : 'Registrarme'}
           </button>
         </form>
         <p className="text-center text-sm ml-muted">
           ¿Ya tienes cuenta?{' '}
-          <Link className="font-semibold text-primary" to="/login">
+          <Link className="font-semibold text-content" to="/login">
             Entrar
           </Link>
         </p>

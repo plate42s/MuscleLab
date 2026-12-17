@@ -31,14 +31,14 @@ export function Login() {
     <div className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-4">
       <div className="card space-y-5">
         <div>
-          <h1 className="font-display text-3xl font-bold ml-title">
-            Muscle<span style={{ color: 'var(--ml-primary)' }}>Lab</span>
+          <h1 className="font-display text-3xl ml-title">
+            Muscle<span style={{ color: 'var(--ml-text)' }}>Lab</span>
           </h1>
           <p className="mt-1 text-sm ml-muted">Inicia sesión para registrar tu progreso</p>
         </div>
         <form className="space-y-3" onSubmit={onSubmit}>
           <label className="block text-sm">
-            <span className="mb-1 block font-medium">Usuario</span>
+            <span className="mb-1 block font-semibold">Usuario</span>
             <input
               className="input-field"
               type="text"
@@ -50,7 +50,7 @@ export function Login() {
             />
           </label>
           <label className="block text-sm">
-            <span className="mb-1 block font-medium">Contraseña</span>
+            <span className="mb-1 block font-semibold">Contraseña</span>
             <div className="relative">
               <input
                 className="input-field pr-11"
@@ -63,7 +63,7 @@ export function Login() {
               />
               <button
                 type="button"
-                className="absolute inset-y-0 right-0 flex items-center px-3 text-[var(--ml-text-muted)] transition hover:text-[var(--ml-primary)]"
+                className="absolute inset-y-0 right-0 flex items-center px-3 text-[var(--ml-text-muted)] transition hover:text-[var(--ml-text)]"
                 onClick={() => setShowPassword((v) => !v)}
                 aria-label={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}
                 title={showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'}

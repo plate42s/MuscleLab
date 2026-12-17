@@ -71,15 +71,15 @@ export function WeekRoutineSchedule({
               style={
                 isToday
                   ? {
-                      background: 'rgba(240,120,53,0.12)',
+                      background: 'var(--ml-highlight)',
                       boxShadow: 'inset 0 0 0 1px var(--ml-primary)',
                     }
                   : undefined
               }
             >
               <span
-                className="w-10 shrink-0 text-xs font-bold"
-                style={{ color: isToday ? 'var(--ml-primary)' : 'var(--ml-text-muted)' }}
+                className="w-10 shrink-0 text-xs font-semibold"
+                style={{ color: isToday ? 'var(--ml-text)' : 'var(--ml-text-muted)' }}
               >
                 {WEEKDAY_LABELS[weekday]}
               </span>

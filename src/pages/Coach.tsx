@@ -29,11 +29,11 @@ export function Coach() {
           <div>
             <p
               className="text-[11px] font-semibold uppercase tracking-[0.16em]"
-              style={{ color: 'var(--ml-primary)' }}
+              style={{ color: 'var(--ml-text)' }}
             >
               Asistencia deportiva · F4
             </p>
-            <h1 className="mt-1 font-display text-2xl font-bold tracking-tight ml-title md:text-3xl">
+            <h1 className="mt-1 font-display text-2xl tracking-tight ml-title md:text-3xl">
               max ia steel{' '}
               <span className="font-semibold ml-muted">(Coach)</span>
             </h1>
@@ -54,7 +54,7 @@ export function Coach() {
             aria-disabled="true"
           >
             <div className="flex items-start justify-between gap-2">
-              <h2 className="text-base font-bold ml-title">{section.title}</h2>
+              <h2 className="text-base font-semibold ml-title">{section.title}</h2>
               <span className="text-[10px] font-semibold uppercase tracking-wide ml-muted">
                 F4
               </span>
@@ -62,7 +62,7 @@ export function Coach() {
             <p className="mt-2 text-sm ml-muted">{section.blurb}</p>
             <p
               className="mt-3 text-xs font-semibold"
-              style={{ color: 'var(--ml-primary)' }}
+              style={{ color: 'var(--ml-text)' }}
             >
               Disponible en F4
             </p>

@@ -123,7 +123,7 @@ export function AdminUsers() {
   return (
     <div className="mx-auto max-w-3xl space-y-4">
       <div>
-        <h1 className="font-display text-2xl font-bold ml-title">Usuarios</h1>
+        <h1 className="font-display text-2xl ml-title">Usuarios</h1>
         <p className="text-sm ml-muted">CRUD solo para administradores</p>
       </div>
 
@@ -139,7 +139,7 @@ export function AdminUsers() {
         <h2 className="font-semibold ml-title">Crear usuario</h2>
         <div className="grid gap-2 sm:grid-cols-2">
           <label className="text-sm">
-            <span className="mb-1 block font-medium">Usuario</span>
+            <span className="mb-1 block font-semibold">Usuario</span>
             <input
               className="input-field"
               required
@@ -148,7 +148,7 @@ export function AdminUsers() {
             />
           </label>
           <label className="text-sm">
-            <span className="mb-1 block font-medium">Nombre</span>
+            <span className="mb-1 block font-semibold">Nombre</span>
             <input
               className="input-field"
               value={form.display_name}
@@ -156,7 +156,7 @@ export function AdminUsers() {
             />
           </label>
           <label className="text-sm">
-            <span className="mb-1 block font-medium">Contraseña</span>
+            <span className="mb-1 block font-semibold">Contraseña</span>
             <input
               className="input-field"
               type="password"
@@ -167,7 +167,7 @@ export function AdminUsers() {
             />
           </label>
           <label className="text-sm">
-            <span className="mb-1 block font-medium">Rol</span>
+            <span className="mb-1 block font-semibold">Rol</span>
             <select
               className="input-field"
               value={form.role}
@@ -193,7 +193,7 @@ export function AdminUsers() {
           </div>
           <div className="grid gap-2 sm:grid-cols-2">
             <label className="text-sm">
-              <span className="mb-1 block font-medium">Usuario</span>
+              <span className="mb-1 block font-semibold">Usuario</span>
               <input
                 className="input-field"
                 required
@@ -202,7 +202,7 @@ export function AdminUsers() {
               />
             </label>
             <label className="text-sm">
-              <span className="mb-1 block font-medium">Nombre</span>
+              <span className="mb-1 block font-semibold">Nombre</span>
               <input
                 className="input-field"
                 value={editForm.display_name}
@@ -210,7 +210,7 @@ export function AdminUsers() {
               />
             </label>
             <label className="text-sm">
-              <span className="mb-1 block font-medium">Nueva contraseña (opcional)</span>
+              <span className="mb-1 block font-semibold">Nueva contraseña (opcional)</span>
               <input
                 className="input-field"
                 type="password"
@@ -220,7 +220,7 @@ export function AdminUsers() {
               />
             </label>
             <label className="text-sm">
-              <span className="mb-1 block font-medium">Rol</span>
+              <span className="mb-1 block font-semibold">Rol</span>
               <select
                 className="input-field"
                 value={editForm.role}
@@ -257,7 +257,7 @@ export function AdminUsers() {
               <tbody>
                 {users.map((row) => (
                   <tr key={row.id}>
-                    <td className="font-medium">@{row.username ?? '—'}</td>
+                    <td className="font-semibold">@{row.username ?? '—'}</td>
                     <td>{row.display_name ?? '—'}</td>
                     <td>
                       {row.role === 'admin' ? (
@@ -271,7 +271,7 @@ export function AdminUsers() {
                         <button
                           type="button"
                           className="text-xs font-semibold"
-                          style={{ color: 'var(--ml-primary)' }}
+                          style={{ color: 'var(--ml-text)' }}
                           onClick={() => startEdit(row)}
                         >
                           Editar

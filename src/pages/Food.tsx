@@ -125,7 +125,7 @@ export function Food() {
   return (
     <div className="mx-auto max-w-xl space-y-4">
       <div className="hidden md:block">
-        <h1 className="font-display text-2xl font-bold ml-title">Comida</h1>
+        <h1 className="font-display text-2xl ml-title">Comida</h1>
         <p className="text-sm ml-muted">Panel de nutrición del día</p>
       </div>
 
@@ -136,7 +136,7 @@ export function Food() {
             <p className="text-[11px] font-semibold uppercase tracking-[0.14em] ml-muted">
               Nutrición · Hoy
             </p>
-            <p className="mt-1 font-display text-3xl font-bold tabular-nums ml-title">
+            <p className="mt-1 font-display text-3xl tabular-nums ml-title">
               {Math.round(totals.calories)}
               <span className="ml-1 text-base font-semibold ml-muted">kcal</span>
             </p>
@@ -175,7 +175,7 @@ export function Food() {
               Define tu objetivo en{' '}
               <Link
                 className="font-semibold underline"
-                style={{ color: 'var(--ml-primary)' }}
+                style={{ color: 'var(--ml-text)' }}
                 to="/perfil"
               >
                 Perfil
@@ -191,7 +191,7 @@ export function Food() {
           {macroBars.map((macro) => (
             <div key={macro.key}>
               <div className="mb-1 flex items-center justify-between text-xs">
-                <span className="font-medium ml-title">{macro.label}</span>
+                <span className="font-semibold ml-title">{macro.label}</span>
                 <span className="tabular-nums ml-muted">{Math.round(macro.grams)} g</span>
               </div>
               <div className="h-2 overflow-hidden rounded-full bg-[var(--ml-surface)]">
@@ -212,7 +212,7 @@ export function Food() {
       <form className="card space-y-3" onSubmit={onSubmit}>
         <h2 className="font-semibold ml-title">Registrar comida</h2>
         <label className="block text-sm">
-          <span className="mb-1 block font-medium">Qué comiste</span>
+          <span className="mb-1 block font-semibold">Qué comiste</span>
           <input
             className="input-field"
             required
@@ -223,7 +223,7 @@ export function Food() {
         </label>
 
         <label className="block text-sm">
-          <span className="mb-1 block font-medium">Hora</span>
+          <span className="mb-1 block font-semibold">Hora</span>
           <input
             className="input-field"
             type="datetime-local"

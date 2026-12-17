@@ -52,7 +52,7 @@ export function Profile() {
   return (
     <div className="mx-auto max-w-xl space-y-4">
       <div>
-        <h1 className="hidden font-display text-2xl font-bold ml-title md:block">Perfil</h1>
+        <h1 className="hidden font-display text-2xl ml-title md:block">Perfil</h1>
         <p className="text-sm ml-muted">
           @{profile?.username ?? 'sin-usuario'}
           {profile?.role === 'admin' && (
@@ -82,12 +82,12 @@ export function Profile() {
 
       <form className="card space-y-3" onSubmit={onSubmit}>
         <label className="block text-sm">
-          <span className="mb-1 block font-medium">Nombre</span>
+          <span className="mb-1 block font-semibold">Nombre</span>
           <input className="input-field" value={displayName} onChange={(e) => setDisplayName(e.target.value)} />
         </label>
 
         <label className="block text-sm">
-          <span className="mb-1 block font-medium">Objetivo</span>
+          <span className="mb-1 block font-semibold">Objetivo</span>
           <select className="input-field" value={goal} onChange={(e) => setGoal(e.target.value as Goal)}>
             <option value="fuerza">Fuerza</option>
             <option value="skills">Skills</option>
@@ -97,7 +97,7 @@ export function Profile() {
         </label>
 
         <label className="block text-sm">
-          <span className="mb-1 block font-medium">Nivel</span>
+          <span className="mb-1 block font-semibold">Nivel</span>
           <select className="input-field" value={level} onChange={(e) => setLevel(e.target.value as Level)}>
             <option value="principiante">Principiante</option>
             <option value="intermedio">Intermedio</option>
@@ -106,7 +106,7 @@ export function Profile() {
         </label>
 
         <label className="block text-sm">
-          <span className="mb-1 block font-medium">Modalidad</span>
+          <span className="mb-1 block font-semibold">Modalidad</span>
           <select
             className="input-field"
             value={modality}
@@ -120,7 +120,7 @@ export function Profile() {
 
         <div className="grid grid-cols-2 gap-3">
           <label className="block text-sm">
-            <span className="mb-1 block font-medium">Peso (kg)</span>
+            <span className="mb-1 block font-semibold">Peso (kg)</span>
             <input
               className="input-field"
               type="number"
@@ -131,7 +131,7 @@ export function Profile() {
             />
           </label>
           <label className="block text-sm">
-            <span className="mb-1 block font-medium">Grasa corporal (%)</span>
+            <span className="mb-1 block font-semibold">Grasa corporal (%)</span>
             <input
               className="input-field"
               type="number"
@@ -146,7 +146,7 @@ export function Profile() {
         </div>
 
         <label className="block text-sm">
-          <span className="mb-1 block font-medium">Objetivo kcal / día</span>
+          <span className="mb-1 block font-semibold">Objetivo kcal / día</span>
           <input
             className="input-field"
             type="number"

@@ -2,25 +2,48 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: 'Clash Grotesk';
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/clash-grotesk-500.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'General Sans';
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/general-sans-400.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'General Sans';
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/general-sans-600.woff2') format('woff2');
+}
+
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
   /* Fondos y superficies */
-  --ml-bg: #111315;
-  --ml-surface: #191c20;
-  --ml-elevated: #22272d;
-  --ml-border: #30363d;
+  --ml-bg: #f4f4ef;
+  --ml-surface: #ffffff;
+  --ml-elevated: #f4f4ef;
+  --ml-border: #dcdcd3;
 
   /* Identidad */
-  --ml-primary: #f07835;
-  --ml-primary-hover: #e56828;
-  --ml-text: #f3f4f0;
-  --ml-text-muted: #a3abb4;
+  --ml-primary: #f6d34b;
+  --ml-primary-hover: #ebc52f;
+  --ml-deep-accent: #b98d00;
+  --ml-highlight: #fff1b8;
+  --ml-text: #121211;
+  --ml-text-muted: #54544e;
 
   /* Estados */
-  --ml-success: #35b879;
+  --ml-success: #1e7a4c;
   --ml-warning: #e3b341;
-  --ml-danger: #e05b5b;
+  --ml-danger: #b3261e;
   --ml-info: #56a6d9;
 
   /* Hitos especiales (no funcional v1) */
@@ -62,13 +85,14 @@
 }
 
 *::-webkit-scrollbar-thumb:hover {
-  background: var(--ml-primary);
+  background: var(--ml-deep-accent);
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: 'DM Sans', system-ui, sans-serif;
+  font-family: 'General Sans', system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
   background: var(--ml-bg);
   color: var(--ml-text);
 }
@@ -79,42 +103,42 @@ body {
 
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center justify-center rounded-xl px-4 py-3 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50;
-    background-color: var(--ml-primary);
-    color: #111315;
-    box-shadow: 0 8px 18px -10px rgba(240, 120, 53, 0.55);
+    @apply inline-flex items-center justify-center rounded-full px-4 py-3 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50;
+    background-color: var(--ml-text);
+    color: #ffffff;
   }
 
   .btn-primary:hover:not(:disabled) {
-    background-color: var(--ml-primary-hover);
+    background-color: #2a2a28;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center rounded-xl px-4 py-3 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center rounded-full px-4 py-3 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50;
     border: 1px solid var(--ml-border);
-    background-color: var(--ml-elevated);
+    background-color: var(--ml-surface);
     color: var(--ml-text);
   }
 
   .btn-secondary:hover:not(:disabled) {
-    border-color: var(--ml-primary);
-    color: var(--ml-primary);
+    border-color: var(--ml-text);
+    color: var(--ml-text);
   }
 
   .btn-gold {
-    @apply inline-flex items-center justify-center rounded-xl px-4 py-3 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50;
-    background-color: var(--ml-elevated);
+    @apply inline-flex items-center justify-center rounded-full px-4 py-3 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50;
+    background-color: var(--ml-primary);
     border: 1px solid var(--ml-primary);
-    color: var(--ml-primary);
+    color: var(--ml-text);
   }
 
   .btn-gold:hover:not(:disabled) {
-    background-color: var(--ml-primary);
-    color: #111315;
+    background-color: var(--ml-primary-hover);
+    border-color: var(--ml-primary-hover);
+    color: var(--ml-text);
   }
 
   .input-field {
-    @apply w-full rounded-xl px-3 py-2.5 text-sm outline-none;
+    @apply w-full rounded-[14px] px-3 py-2.5 text-base outline-none;
     border: 1px solid var(--ml-border);
     background-color: var(--ml-elevated);
     color: var(--ml-text);
@@ -125,19 +149,18 @@ body {
   }
 
   .input-field:focus {
-    border-color: var(--ml-primary);
-    box-shadow: 0 0 0 3px rgba(240, 120, 53, 0.25);
+    border-color: var(--ml-text);
+    box-shadow: 0 0 0 3px rgba(18, 18, 17, 0.12);
   }
 
   .card {
-    @apply rounded-2xl p-4;
+    @apply rounded-3xl p-4;
     border: 1px solid var(--ml-border);
     background-color: var(--ml-surface);
-    box-shadow: 0 12px 28px -18px rgba(0, 0, 0, 0.55);
   }
 
   .card-accent {
-    border-left: 4px solid var(--ml-primary);
+    /* legado: sin acento lateral en Estación */
   }
 
   .ml-shell {
@@ -147,36 +170,38 @@ body {
   .ml-aside {
     width: 240px;
     border: 1px solid var(--ml-border);
-    border-radius: 1.25rem;
+    border-radius: 1.5rem;
     background-color: var(--ml-surface);
-    box-shadow: 0 12px 28px -18px rgba(0, 0, 0, 0.55);
   }
 
   .ml-stat-card {
-    @apply rounded-2xl p-4;
+    @apply rounded-3xl p-4;
     border: 1px solid var(--ml-border);
-    background-color: var(--ml-elevated);
+    background-color: var(--ml-surface);
   }
 
   .ml-header {
     border: 1px solid var(--ml-border);
-    border-radius: 1.25rem;
-    background-color: rgba(25, 28, 32, 0.96);
-    box-shadow: 0 12px 28px -18px rgba(0, 0, 0, 0.55);
+    border-radius: 1.5rem;
+    background-color: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(10px);
+  }
+
+  .ml-top-nav {
+    border: 1px solid var(--ml-border);
+    border-radius: 999px;
+    background-color: var(--ml-surface);
   }
 
   .ml-bottom-nav {
     border: 1px solid var(--ml-border);
-    border-radius: 1.75rem;
-    background-color: rgba(25, 28, 32, 0.97);
-    box-shadow: 0 14px 32px -16px rgba(0, 0, 0, 0.7);
-    backdrop-filter: blur(12px);
+    border-radius: 26px;
+    background-color: var(--ml-surface);
   }
 
   .ml-nav-active {
-    background-color: var(--ml-elevated);
-    color: var(--ml-primary);
+    background-color: var(--ml-primary);
+    color: var(--ml-text);
   }
 
   .ml-nav-idle {
@@ -189,12 +214,11 @@ body {
   }
 
   .ml-nav-mobile-active {
-    background-color: var(--ml-elevated);
-    color: var(--ml-primary);
+    background-color: var(--ml-primary);
+    color: var(--ml-text);
   }
 
   .ml-nav-mobile-active span {
-    box-shadow: inset 0 -2px 0 var(--ml-primary);
     padding-bottom: 2px;
   }
 
@@ -210,11 +234,17 @@ body {
     height: 4px;
     width: 4.5rem;
     border-radius: 999px;
-    background: linear-gradient(90deg, var(--ml-primary), var(--ml-primary-hover));
+    background: linear-gradient(90deg, var(--ml-primary), var(--ml-deep-accent));
+  }
+
+  .font-display {
+    font-family: 'Clash Grotesk', system-ui, sans-serif;
+    font-weight: 500;
+    letter-spacing: -0.01em;
   }
 
   .table-ml {
-    @apply w-full overflow-hidden rounded-2xl text-left text-sm;
+    @apply w-full overflow-hidden rounded-3xl text-left text-sm;
     border: 1px solid var(--ml-border);
     background-color: var(--ml-surface);
   }
@@ -226,7 +256,7 @@ body {
 
   .table-ml th {
     @apply px-3 py-2.5 font-semibold tracking-wide;
-    border-bottom: 2px solid var(--ml-primary);
+    border-bottom: 2px solid var(--ml-deep-accent);
   }
 
   .table-ml td {
@@ -236,19 +266,19 @@ body {
   }
 
   .table-ml tbody tr:nth-child(even) {
-    background-color: rgba(34, 39, 45, 0.55);
+    background-color: rgba(244, 244, 239, 0.65);
   }
 
   .table-ml tbody tr:hover {
-    background-color: rgba(240, 120, 53, 0.12);
+    background-color: var(--ml-highlight);
   }
 
   .badge-gold,
   .badge-accent {
     @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold;
-    border: 1px solid rgba(240, 120, 53, 0.45);
-    background-color: rgba(240, 120, 53, 0.14);
-    color: var(--ml-primary);
+    border: 1px solid rgba(185, 141, 0, 0.35);
+    background-color: var(--ml-primary);
+    color: var(--ml-text);
   }
 
   .text-danger {

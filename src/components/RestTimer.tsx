@@ -63,8 +63,8 @@ export function RestTimer({
             Descanso{label ? ` · ${label}` : ''}
           </p>
           <p
-            className="mt-1 font-display text-3xl font-bold tabular-nums"
-            style={{ color: done ? 'var(--ml-success)' : 'var(--ml-primary)' }}
+            className="mt-1 font-display text-3xl tabular-nums"
+            style={{ color: done ? 'var(--ml-success)' : 'var(--ml-text)' }}
           >
             {done ? 'Listo' : formatRest(leftSec)}
           </p>
@@ -94,7 +94,7 @@ export function RestTimer({
               className="rounded-full px-2.5 py-1 text-[11px] font-semibold"
               style={
                 selected
-                  ? { background: 'var(--ml-primary)', color: '#111315' }
+                  ? { background: 'var(--ml-primary)', color: 'var(--ml-text)' }
                   : {
                       background: 'var(--ml-surface)',
                       color: 'var(--ml-text-muted)',

@@ -105,7 +105,7 @@ export function TrainSession({
             <p className="text-[11px] font-semibold uppercase tracking-[0.14em] ml-muted">
               Sesión en curso
             </p>
-            <h2 className="truncate font-display text-xl font-bold ml-title md:text-2xl">
+            <h2 className="truncate font-display text-xl ml-title md:text-2xl">
               {sessionName}
             </h2>
             <p className="mt-1 text-sm ml-muted">
@@ -115,8 +115,8 @@ export function TrainSession({
           <div className="shrink-0 text-right">
             {showClock ? (
               <p
-                className="font-display text-2xl font-bold tabular-nums"
-                style={{ color: 'var(--ml-primary)' }}
+                className="font-display text-2xl tabular-nums"
+                style={{ color: 'var(--ml-text)' }}
               >
                 {formatElapsed(elapsedMs)}
               </p>
