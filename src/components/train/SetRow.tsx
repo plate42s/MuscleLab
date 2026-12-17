@@ -105,10 +105,10 @@ export function SetRow({
         </label>
       </div>
 
-      <div className="mt-2 flex gap-2">
+      <div className="mt-2 flex min-w-0 gap-2">
         {!set.completed && (
           <button
-            className="btn-primary min-h-10 flex-1 !py-2 text-xs"
+            className="btn-primary min-h-10 min-w-0 flex-1 !py-2 text-xs"
             type="button"
             onClick={onComplete}
           >
@@ -116,7 +116,7 @@ export function SetRow({
           </button>
         )}
         <button
-          className="btn-secondary min-h-10 !px-3 !py-2 text-xs"
+          className="btn-secondary min-h-10 shrink-0 !px-3 !py-2 text-xs"
           type="button"
           onClick={onRemove}
         >

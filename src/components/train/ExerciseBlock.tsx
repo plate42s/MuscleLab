@@ -79,14 +79,14 @@ export function ExerciseBlock({
 
       <div className="grid grid-cols-2 gap-2">
         <button
-          className="btn-secondary min-h-11 !py-2"
+          className="btn-secondary min-h-11 min-w-0 !px-2 !py-2 text-sm"
           type="button"
           onClick={onAddSet}
         >
           + Serie
         </button>
         <button
-          className="btn-secondary min-h-11 !py-2"
+          className="btn-secondary min-h-11 min-w-0 !px-2 !py-2 text-sm leading-tight"
           type="button"
           onClick={onDuplicateSet}
         >

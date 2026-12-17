@@ -97,7 +97,13 @@ export function TrainSession({
   onFinish,
 }: TrainSessionProps) {
   return (
-    <div className="mx-auto max-w-xl space-y-3 pb-28 md:space-y-4 md:pb-4">
+    <div
+      className={[
+        'mx-auto max-w-xl space-y-3 md:space-y-4 md:pb-4',
+        /* Espacio bajo el footer fijo (nav oculto en sesión). Extra si hay RestTimer. */
+        restEndsAt != null ? 'pb-[19rem]' : 'pb-[11.5rem]',
+      ].join(' ')}
+    >
       {/* Header sesión + duración */}
       <div className="ml-stat-card space-y-3">
         <div className="flex items-start justify-between gap-3">
@@ -188,8 +194,9 @@ export function TrainSession({
 
       {error && <p className="text-sm text-danger">{error}</p>}
 
-      <div className="fixed inset-x-0 bottom-[4.75rem] z-10 px-3 md:static md:bottom-auto md:z-auto md:px-0">
-        <div className="mx-auto flex max-w-xl flex-col gap-2">
+      {/* Footer fijo: anclado al fondo (el bottom nav se oculta en sesión activa) */}
+      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-10 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-2 md:pointer-events-auto md:static md:bottom-auto md:z-auto md:px-0 md:pb-0 md:pt-0">
+        <div className="pointer-events-auto mx-auto flex max-w-xl flex-col gap-2">
           {restEndsAt != null && (
             <RestTimer
               endsAt={restEndsAt}

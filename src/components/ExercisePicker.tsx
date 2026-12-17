@@ -101,10 +101,10 @@ export function ExercisePicker({ open, userId, onClose, onSelect }: ExercisePick
 
   return (
     <div className="fixed inset-0 z-40 flex items-end justify-center bg-black/40 p-0 md:items-center md:p-4">
-      <div className="flex max-h-[90vh] w-full max-w-lg flex-col rounded-t-3xl bg-[var(--ml-surface)] p-4 shadow-xl md:rounded-3xl">
-        <div className="mb-3 flex items-center justify-between">
-          <h2 className="font-display text-xl ml-title">Añadir ejercicio</h2>
-          <button className="btn-secondary !px-3 !py-2" type="button" onClick={onClose}>
+      <div className="flex max-h-[min(90vh,100dvh)] w-full max-w-lg flex-col rounded-t-3xl bg-[var(--ml-surface)] p-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-xl md:max-h-[90vh] md:rounded-3xl md:pb-4">
+        <div className="mb-3 flex shrink-0 items-center justify-between gap-2">
+          <h2 className="min-w-0 font-display text-xl ml-title">Añadir ejercicio</h2>
+          <button className="btn-secondary shrink-0 !px-3 !py-2" type="button" onClick={onClose}>
             Cerrar
           </button>
         </div>
@@ -146,7 +146,7 @@ export function ExercisePicker({ open, userId, onClose, onSelect }: ExercisePick
           onChange={(e) => setQuery(e.target.value)}
         />
 
-        <div className="mb-3 flex flex-wrap gap-2">
+        <div className="-mx-1 mb-3 flex gap-2 overflow-x-auto px-1 pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {modalities.map((item) => {
             const selected = modality === item
             return (
@@ -154,7 +154,7 @@ export function ExercisePicker({ open, userId, onClose, onSelect }: ExercisePick
                 key={item}
                 type="button"
                 aria-pressed={selected}
-                className="whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold capitalize transition"
+                className="shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold capitalize transition"
                 style={
                   selected
                     ? {
@@ -177,9 +177,10 @@ export function ExercisePicker({ open, userId, onClose, onSelect }: ExercisePick
         </div>
 
         <select
-          className="input-field mb-3"
+          className="input-field mb-3 min-h-11"
           value={muscleGroup}
           onChange={(e) => setMuscleGroup(e.target.value)}
+          aria-label="Grupo muscular"
         >
           {muscleGroups.map((group) => (
             <option key={group} value={group}>

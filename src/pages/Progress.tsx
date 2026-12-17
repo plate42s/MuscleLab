@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { ChevronRight, Dumbbell } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { BodyMetricsPanel } from '../components/BodyMetricsPanel'
 import { SimpleBars } from '../components/SimpleBars'
@@ -26,6 +27,43 @@ function readChartMode(): ChartMode {
     /* ignore */
   }
   return 'peso'
+}
+
+function formatWorkoutWhen(iso: string, now = new Date()) {
+  const d = new Date(iso)
+  const time = d.toLocaleTimeString('es-MX', { hour: 'numeric', minute: '2-digit' })
+  const startToday = new Date(now.getFullYear(), now.getMonth(), now.getDate())
+  const startDay = new Date(d.getFullYear(), d.getMonth(), d.getDate())
+  const dayDiff = Math.round((startToday.getTime() - startDay.getTime()) / 86_400_000)
+
+  if (dayDiff === 0) return `Hoy · ${time}`
+  if (dayDiff === 1) return `Ayer · ${time}`
+
+  return d.toLocaleDateString('es-MX', {
+    day: 'numeric',
+    month: 'short',
+    year: d.getFullYear() !== now.getFullYear() ? 'numeric' : undefined,
+  })
+}
+
+function capitalizeLabel(value: string) {
+  if (!value) return value
+  return value.charAt(0).toUpperCase() + value.slice(1)
+}
+
+function groupWorkoutsByMonth(workouts: WorkoutListItem[]) {
+  const groups: Array<{ key: string; label: string; items: WorkoutListItem[] }> = []
+  for (const workout of workouts) {
+    const d = new Date(workout.performed_at)
+    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`
+    const label = capitalizeLabel(
+      d.toLocaleDateString('es-MX', { month: 'long', year: 'numeric' }),
+    )
+    const last = groups[groups.length - 1]
+    if (last?.key === key) last.items.push(workout)
+    else groups.push({ key, label, items: [workout] })
+  }
+  return groups
 }
 
 export function Progress() {
@@ -112,7 +150,17 @@ export function Progress() {
     )
 
     setWorkouts(mapped)
-    setRawWorkouts(workoutRows.map(({ workout_sets: _sets, ...w }) => w))
+    setRawWorkouts(
+      workoutRows.map((row) => ({
+        id: row.id,
+        user_id: row.user_id,
+        performed_at: row.performed_at,
+        title: row.title,
+        notes: row.notes,
+        duration_min: row.duration_min,
+        created_at: row.created_at,
+      })),
+    )
     setSetRows(flatSets)
     setExercises((exercisesRes.data as Exercise[]) ?? [])
 
@@ -149,6 +197,7 @@ export function Progress() {
 
   const sessionsThisWeek = weekly[weekly.length - 1]?.workouts ?? 0
   const setsThisWeek = weekly[weekly.length - 1]?.sets ?? 0
+  const historyGroups = useMemo(() => groupWorkoutsByMonth(workouts), [workouts])
 
   const primaryChart = useMemo(() => {
     if (chartMode === 'volumen') {
@@ -353,43 +402,107 @@ export function Progress() {
               )}
             </div>
 
-            {/* Historial completo (móvil y desktop) */}
-            <div className="space-y-3">
-              <h2 className="font-semibold ml-title">Historial</h2>
+            {/* Historial: jerarquía clara, agrupado por mes, filas táctiles */}
+            <section className="space-y-3" aria-labelledby="progress-history-heading">
+              <div className="flex items-end justify-between gap-3">
+                <div>
+                  <h2 id="progress-history-heading" className="font-semibold ml-title">
+                    Historial
+                  </h2>
+                  <p className="mt-0.5 text-sm ml-muted">
+                    {workouts.length === 0
+                      ? 'Sin sesiones registradas'
+                      : workouts.length === 1
+                        ? '1 sesión'
+                        : `${workouts.length} sesiones`}
+                  </p>
+                </div>
+              </div>
+
               {workouts.length === 0 ? (
                 <div className="card space-y-3">
                   <p className="text-sm ml-muted">Todavía no hay sesiones.</p>
-                  <Link className="btn-primary inline-flex" to="/entrenar">
+                  <Link className="btn-primary inline-flex min-h-11" to="/entrenar">
                     Registrar la primera
                   </Link>
                 </div>
               ) : (
-                workouts.map((workout) => (
-                  <Link
-                    key={workout.id}
-                    to={`/progreso/${workout.id}`}
-                    className="card block transition hover:border-[var(--ml-primary)]"
-                  >
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <h3 className="font-semibold ml-title">
-                          {workout.title ?? 'Sesión'}
-                        </h3>
-                        <p className="mt-1 text-sm ml-muted">
-                          {new Date(workout.performed_at).toLocaleString('es-MX')}
-                          {workout.duration_min != null
-                            ? ` · ${workout.duration_min} min`
-                            : ''}
-                        </p>
-                      </div>
-                      <p className="text-xs font-semibold ml-muted">
-                        {workout.exercise_count} ej. · {workout.set_count} series
-                      </p>
+                <div className="space-y-5">
+                  {historyGroups.map((group) => (
+                    <div key={group.key} className="space-y-2">
+                      <h3 className="px-0.5 text-[11px] font-semibold uppercase tracking-[0.14em] ml-muted">
+                        {group.label}
+                      </h3>
+                      <ul className="space-y-2">
+                        {group.items.map((workout) => {
+                          const title = capitalizeLabel(
+                            (workout.title ?? 'Sesión').trim() || 'Sesión',
+                          )
+                          return (
+                            <li key={workout.id}>
+                              <Link
+                                to={`/progreso/${workout.id}`}
+                                className="card flex min-h-[4.5rem] items-center gap-3 !p-3 transition hover:border-[var(--ml-primary)] active:scale-[0.99]"
+                                aria-label={`${title}, ${formatWorkoutWhen(workout.performed_at)}`}
+                              >
+                                <span
+                                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl"
+                                  style={{
+                                    background: 'var(--ml-elevated)',
+                                    boxShadow: 'inset 0 0 0 1px var(--ml-border)',
+                                  }}
+                                  aria-hidden
+                                >
+                                  <Dumbbell className="h-5 w-5" strokeWidth={1.8} />
+                                </span>
+
+                                <span className="min-w-0 flex-1">
+                                  <span className="block truncate text-base font-semibold leading-tight ml-title">
+                                    {title}
+                                  </span>
+                                  <span className="mt-1 block text-sm ml-muted">
+                                    {formatWorkoutWhen(workout.performed_at)}
+                                    {workout.duration_min != null
+                                      ? ` · ${workout.duration_min} min`
+                                      : ''}
+                                  </span>
+                                  <span className="mt-2 flex flex-wrap gap-1.5">
+                                    <span
+                                      className="rounded-full px-2 py-0.5 text-[11px] font-semibold"
+                                      style={{
+                                        background: 'var(--ml-elevated)',
+                                        color: 'var(--ml-text-muted)',
+                                      }}
+                                    >
+                                      {workout.exercise_count} ej.
+                                    </span>
+                                    <span
+                                      className="rounded-full px-2 py-0.5 text-[11px] font-semibold"
+                                      style={{
+                                        background: 'var(--ml-elevated)',
+                                        color: 'var(--ml-text-muted)',
+                                      }}
+                                    >
+                                      {workout.set_count} series
+                                    </span>
+                                  </span>
+                                </span>
+
+                                <ChevronRight
+                                  className="h-5 w-5 shrink-0 ml-muted"
+                                  strokeWidth={1.8}
+                                  aria-hidden
+                                />
+                              </Link>
+                            </li>
+                          )
+                        })}
+                      </ul>
                     </div>
-                  </Link>
-                ))
+                  ))}
+                </div>
               )}
-            </div>
+            </section>
 
             {/* Móvil: enlace Perfil + registro de medidas opcional */}
             <div className="space-y-3 md:hidden">

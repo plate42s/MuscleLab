@@ -84,10 +84,11 @@ export function WeekRoutineSchedule({
                 {WEEKDAY_LABELS[weekday]}
               </span>
               <select
-                className="input-field !py-2 text-sm"
+                className="input-field min-h-10 min-w-0 flex-1 !py-2 text-sm"
                 value={selected}
                 disabled={savingDay === weekday || routines.length === 0}
                 onChange={(e) => void onChangeDay(weekday, e.target.value)}
+                aria-label={`Rutina ${WEEKDAY_LABELS[weekday]}`}
               >
                 <option value="">— Descanso / sin rutina —</option>
                 {routines.map((r) => (
